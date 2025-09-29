@@ -1,31 +1,41 @@
 const myContainer = document.querySelector(".container");
 const myResetBn = document.querySelector(".resetBn");
 
-for(let i = 0; i < 16*16; i ++) {
-  const square = document.createElement("div");
-  square.addEventListener("mouseover", () => {
-    square.classList.add("colored");
-});
-  myContainer.appendChild(square);
-}  
+function createGrid(gridSize) {
+  myContainer.innerHTML = "";
 
+  for(let i = 0; i < gridSize * gridSize; i ++) {
+    const square = document.createElement("div");
+    const squareSize = 500 / gridSize;
+    square.style.width = `${squareSize}px`;
+    square.style.height = `${squareSize}px`;
+
+    square.addEventListener("mouseover", () => {
+      const r = Math.floor(Math.random() * 256);
+      const g = Math.floor(Math.random() * 256);
+      const b = Math.floor(Math.random() * 256);
+      square.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+      
+      
+      square.style.opacity =  1;
+      square.style.opacity -= 0.1;
+      
+
+      console.log("hover!", i);
+      square.classList.add("colored");
+    });
+  myContainer.appendChild(square);
+  }  
+
+}
+
+createGrid(16);
 
 myResetBn.addEventListener("click", () => {
   let gridSize = prompt("How many squares do you want to make? Up to 100")
   gridSize = Math.min(Number(gridSize), 100);
+  if (gridSize > 0) createGrid(gridSize);
 
-  myContainer.innerHTML = "";
-  myContainer.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`; 
-
-
-  for(let i = 0; i < gridSize * gridSize; i ++) {
-    const square = document.createElement("div");
-    square.addEventListener("mouseover", () => {
-      console.log("hover!", square);
-      square.classList.add("colored");
-  });
-  myContainer.appendChild(square);
- }  
 });
 
 console.log(myContainer);

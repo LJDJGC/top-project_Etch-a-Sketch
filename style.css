@@ -1,6 +1,6 @@
 .container {
-    display: grid;
-    grid-template-columns: repeat(16, 1fr); 
+    display: flex;
+    flex-wrap: wrap;
     width: 500px;
     border: 1px solid black;    
 }
@@ -9,8 +9,6 @@
     aspect-ratio: 1 / 1;
     box-sizing: border-box;
     background: lightgray;
+    border: 1px solid #add; 
 }
 
-.colored {
-    background-color: black;
-}
