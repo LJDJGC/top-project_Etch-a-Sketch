@@ -16,10 +16,20 @@ function createGrid(gridSize) {
       const b = Math.floor(Math.random() * 256);
       square.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
       
-      
-      square.style.opacity =  1;
-      square.style.opacity -= 0.1;
-      
+      if(!square.dataset.base) {
+        square.dataset.base = `${r},${g},${b}`;
+        square.dataset.hover = 1;
+        square.style.backgroundColor = `rgb(${r},${g},${b})`;
+      } else {
+        const h = Number(square.dataset.hovers) + 1;
+        square.dataset.hovers = h;
+        const [br, bg, bb] = square.dataset.base.split(`,`).map(Number);
+        const factor = Math.max(0, 1 - h / 10);
+        const nr = Math.round(br * factor);
+        const ng = Math.round(bg * factor);
+        const nb = Math.round(bb * factor);
+        square.style.backgroundColor = `rgb(${nr},${ng},${nb})`;
+      }
 
       console.log("hover!", i);
       square.classList.add("colored");
@@ -40,6 +50,3 @@ myResetBn.addEventListener("click", () => {
 
 console.log(myContainer);
 console.log(document.querySelectorAll(".container div").length);
-
-
-
